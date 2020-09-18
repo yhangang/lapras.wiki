@@ -705,7 +705,7 @@ for col in cols:
     
 
 
-![png](img/output_13_1.png)
+![png](https://github.com/yhangang/lapras/tree/master/img/output_13_1.png)
 
 
                   age  bad_count  total_count  bad_rate     ratio       woe  \
@@ -730,7 +730,7 @@ for col in cols:
     
 
 
-![png](img/output_13_3.png)
+![png](https://github.com/yhangang/lapras/tree/master/img/output_13_3.png)
 
 
               wealth  bad_count  total_count  bad_rate     ratio       woe  \
@@ -749,7 +749,7 @@ for col in cols:
     
 W
 
-![png](img/output_13_5.png)
+![png](https://github.com/yhangang/lapras/tree/master/img/output_13_5.png)
 
 
            education  bad_count  total_count  bad_rate     ratio       woe  \
@@ -764,7 +764,7 @@ W
     
 
 
-![png](img/output_13_7.png)
+![png](https://github.com/yhangang/lapras/tree/master/img/output_13_7.png)
 
 
          max_unpay_day  bad_count  total_count  bad_rate     ratio       woe  \
@@ -777,7 +777,7 @@ W
     
 
 
-![png](img/output_13_9.png)
+![png](https://github.com/yhangang/lapras/tree/master/img/output_13_9.png)
 
 
               period  bad_count  total_count  bad_rate     ratio       woe  \
@@ -792,7 +792,7 @@ W
     
 
 
-![png](img/output_13_11.png)
+![png](https://github.com/yhangang/lapras/tree/master/img/output_13_11.png)
 
 
 
@@ -1226,15 +1226,15 @@ lapras.perform(prob,final_result[target])
     
 
 
-![png](img/output_19_1.png)
+![png](https://github.com/yhangang/lapras/tree/master/img/output_19_1.png)
 
 
 
-![png](img/output_19_2.png)
+![png](https://github.com/yhangang/lapras/tree/master/img/output_19_2.png)
 
 
 
-![png](img/output_19_3.png)
+![png](https://github.com/yhangang/lapras/tree/master/img/output_19_3.png)
 
 
 
@@ -1256,7 +1256,7 @@ lapras.score_plot(final_result,score='score', target=target)
     
 
 
-![png](img/output_20_1.png)
+![png](https://github.com/yhangang/lapras/tree/master/img/output_20_1.png)
 
 
 
