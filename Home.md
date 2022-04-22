@@ -8,7 +8,6 @@ import pandas as pd
 import numpy as np
 from sklearn.model_selection import train_test_split
 import seaborn as sns
-from pyod.models.knn import KNN
 import matplotlib as mpl
 # 解决matplotlib中文乱码,保存图像是负号'-'显示为方块的问题,或者转换负号为字符串
 mpl.rcParams['font.sans-serif'] = ['SimHei']
@@ -28,7 +27,7 @@ lapras.__version__
 
 
 
-    '0.0.15'
+    '0.0.18'
 
 
 
