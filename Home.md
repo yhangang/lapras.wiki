@@ -1356,21 +1356,21 @@ auto_card = lapras.auto_model(df=train_df,target=target,to_drop=to_drop,bins_sho
                               n_bins=8, min_samples=0.05, pdo=40, rate=2, base_odds=1 / 60, base_score=600)
 ```
 
-    ——开始初步筛选变量——
-    原始特征数：6  筛选后特征数：6
+    ——data filtering——
+    original feature：6  filtered features：6
     
-    ——开始变量分箱——
+    ——feature binning——
     
-    ——原始变量转换为WOE值——
+    ——WOE value transformation——
     
-    ——再次筛选变量——
-    原始特征数：6  筛选后特征数：6
+    ——feature filtering once more——
+    original feature：6  filtered features：6
     
-    ——评分卡建模——
+    ——scorecard modeling——
     intercept: -2.520670026708529
     coef: [0.66928671 0.59743968 0.31723278 0.22972838 0.28750881 0.26435224]
     
-    ——模型效果输出——
+    ——model performance metrics——
     KS: 0.4208
     AUC: 0.7626
        recall  precision   improve
@@ -1385,6 +1385,6 @@ auto_card = lapras.auto_model(df=train_df,target=target,to_drop=to_drop,bins_sho
     8     0.9   0.110603  1.481206
     9     1.0   0.074671  1.000000
     
-    自动化建模完成,耗时：0秒
+    Automatic modeling finished, time costing： 0 second
     
 
