@@ -9,10 +9,6 @@ import numpy as np
 from sklearn.model_selection import train_test_split
 import seaborn as sns
 import matplotlib as mpl
-# 解决matplotlib中文乱码,保存图像是负号'-'显示为方块的问题,或者转换负号为字符串
-mpl.rcParams['font.sans-serif'] = ['SimHei']
-mpl.rcParams['font.serif'] = ['SimHei']
-mpl.rcParams['axes.unicode_minus'] = False 
 
 pd.options.display.max_colwidth = 100
 import math
