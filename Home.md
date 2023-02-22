@@ -501,7 +501,7 @@ train_selected
 # X=None original data
 # y=None Y label name
 # method='dt' Binning method：'dt':decision tree binning(default),'mono':monotonous binning,'kmeans':Kmeans binning,'quantile':equal frequency binning,'step':equal step size binning
-# min_samples=1 the least sample numbers in each binning， represent the count of numbers when it greater than 1， represent the ratio of total count when it between 0 and 1
+# min_samples=1 the least sample numbers in each binning， represent the count of numbers when greater than 1， represent the ratio of total count when between 0 and 1
 # n_bins=10 maximun binning count
 # c.load(dict) adjust the binning by loading a customized dict
 # c.export() export current binning information by dict format
@@ -530,10 +530,10 @@ c.export()
 
 
 ```python
-# 原始数据分箱转换，全部转换成离散值
-# 参数详解：
-# X=None 原始数据
-# labels=False 是否显示分箱标签
+# To transform the original data into binning data
+# Parameter details：
+# X=None original data
+# labels=False binning label will be shown when set to true
 c.transform(train_selected, labels=True).iloc[0:10,:]
 ```
 
@@ -664,13 +664,13 @@ c.transform(train_selected, labels=True).iloc[0:10,:]
 
 
 ```python
-# 分箱后 详细信息输出(bin_stats)和画图(bin_plot)
-# 参数详解(两个函数参数相同)：
-# frame=None 经过分箱转换的数据，保留分箱labels
-# col=None 要输出的特征变量名
-# target='target' Y标签变量名
+# To output bin_stats and bin_plot
+# Parameter details：
+# frame=None data transformed by Combiner, keeping binning labels
+# col=None features to be outputed
+# target='target' Y label name
 
-# 注意：分箱的详细数据是根据参数实时计算的，当代入测试集和OOT样本时，详细数据会有差异，并非根据训练集拟合的固定值
+# Note：The binning details may be different between traning set and testing set due to Population Stability. 
 cols = list(lapras.quality(train_selected,target = target).reset_index()['index'])
 for col in cols:
     if col != target:
@@ -792,19 +792,18 @@ W
 
 
 ```python
-# WOE值转换  
-# transer.fit()参数详解：
-# X=None 已经过分箱转换的离散数据
-# y=None Y标签变量
-# exclude=None 不参与转换的变量名
+# WOE value transformation
+# transer.fit()：
+# X=None data transformed by Combiner
+# y=None Y label
+# exclude=None features exclude from transformation
 
-# transer.transform()参数详解：
-# X=None 已经过分箱转换的离散数据
+# transer.transform()：
+# X=None 
 
 # transer.export()：
-# 输出训练后的每个变量、分箱的WOE值
 
-# 注意：只有训练集需要fit，测试集、OOT样本直接transform就可以了
+# Note： Only training set need to be fit
 transfer = lapras.WOETransformer()
 transfer.fit(c.transform(train_selected), train_selected[target], exclude=[target])
 
@@ -848,8 +847,7 @@ transfer.export()
 
 
 ```python
-# 转换为WOE值之后再做一次变量筛选
-# 评分卡入模数据是WOE值，因此会存在原始数据不相关但是WOE值相关的情况，因此此处建议再做一次变量筛选
+# Features filtering could be done once more after transformed into WOE value. This is optional.
 train_woe, dropped = lapras.select(train_woe,target = target, empty = 0.9, \
                                                 iv = 0.02, corr = 0.9, vif = False, return_drop=True, exclude=[])
 print(dropped)
@@ -988,16 +986,16 @@ train_woe.head(10)
 
 
 ```python
-# 逐步回归法，将woe转化后的数据做逐步回归
-# 参数详解：
-# frame=None 原始数据
-# target='target' Y标签变量名
-# estimator='ols' 用于拟合的模型，支持'ols', 'lr', 'lasso', 'ridge'
-# direction='both' 逐步回归的方向，支持'forward', 'backward', 'both' 
-# criterion='aic' 评判标准，支持'aic', 'bic', 'ks', 'auc'
-# max_iter=None 最大循环次数
-# return_drop=False 是否返回被剔除的列名
-# exclude=None 不需要被训练的列名
+# stepwise regression, to select best features, this is optional
+# Parameter details：
+# frame=None original data
+# target='target' Y label name
+# estimator='ols' model for regression, supporting 'ols', 'lr', 'lasso', 'ridge'
+# direction='both' direction for stepwise, supporting 'forward', 'backward', 'both' 
+# criterion='aic' metric, supporting 'aic', 'bic', 'ks', 'auc'
+# max_iter=None max iteration times
+# return_drop=False return cols being removed if set to true
+# exclude=None exclude features
 final_data = lapras.stepwise(train_woe,target = target, estimator='ols', direction = 'both', criterion = 'aic', exclude = [])
 final_data
 ```
@@ -1116,16 +1114,16 @@ final_data
 
 
 ```python
-# 评分卡建模
-# ScoreCard类参数详解：
-# base_odds=1/60,base_score=600 表示在base_odds(违约概率比)为1/60时,base_score(基准分)为600分
-# pdo=40,rate=2 每当base_odds减小rate(2)倍，分数增加pdo(40)分  这是评分卡默认刻度，可以通过传参调整
-# combiner=None 分箱类，传入之前fit好的分箱类实例
-# transfer=None WOE值转换类，传入之前fit好的WOE值转换类实例
+# Scorecard modeling
+# Parameter details：
+# base_odds=1/60,base_score=600 When base_odds is 1/60, the corresponding base_score will be 600
+# pdo=40,rate=2 If the base_odds decrease by half, the corresponding pdo will increase by 40, these are the default parameters
+# combiner=None Combiner, input the fitted object
+# transfer=None WOETransformer, input the fitted object
 
-# ScoreCard.fit()参数详解：
-# X=None 准备入模的WOE值
-# y=None Y标签变量
+# ScoreCard.fit()：
+# X=None WOE value
+# y=None Y label
 card = lapras.ScoreCard(
     combiner = c,
     transfer = transfer
@@ -1147,19 +1145,19 @@ card.fit(final_data[col], final_data[target])
 
 
 ```python
-# 评分卡类相关方法详解
-# ScoreCard.predict() 输出每个样本的评分：
-# X=None 准备预测的WOE值
+# ScoreCard class method expaination
+# ScoreCard.predict() predict score for each sample：
+# X=None 
 
-# ScoreCard.predict_prob() 输出每个样本的违约概率(逻辑回归值)：
-# X=None 准备预测的WOE值
+# ScoreCard.predict_prob() predict prob for each sample：
+# X=None 
 
-# ScoreCard.export() 输出评分卡详情，dict格式
+# ScoreCard.export() output the details of scorecard by dict format
 
-# ScoreCard.get_params() 获取评分卡参数，dict格式，可通过key值获取combiner和transfer实例，用于实际部署
+# ScoreCard.get_params() to get the parameters of scorecard by dict format, usually used in deployment
 
-# card.intercept_ 输出评分卡截距
-# card.coef_ 输出评分卡系数
+# card.intercept_  intercept of logical regression
+# card.coef_  coefficient of logical regression
 
 final_result = final_data[[target]].copy()
 score = card.predict(final_data[col])
@@ -1234,12 +1232,11 @@ lapras.perform(prob,final_result[target])
 
 
 ```python
-# 样本及坏账分布查看
-# 参数详解
-# frame=None 原始数据dataframe
-# score='score' 预测得分的变量名
-# target='target' 真实标签的变量名
-# score_bond=None 分割区间，默认30分为间隔，可为空,通过传参手工指定,格式为list [100,200,300]
+# Parameter details
+# frame=None original dataframe
+# score='score' score label name
+# target='target' Y label name
+# score_bond=None score boundary, default by 30, customized by list, e.g. [100,200,300]
 lapras.score_plot(final_result,score='score', target=target)
 ```
 
@@ -1256,11 +1253,10 @@ lapras.score_plot(final_result,score='score', target=target)
 
 
 ```python
-# LIFT提升查看
-# 参数详解
-# feature=None 模型预测的概率值
-# target=None 样本实际的标签值
-# recall_list=[0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1] 需要展示的召回值，可手工传入
+# LIFT show
+# feature=None predicted value
+# target=None actual label
+# recall_list=[0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1] default
 lapras.LIFT(prob,final_data[target])
 ```
 
@@ -1345,16 +1341,16 @@ lapras.LIFT(prob,final_data[target])
 
 
 
-# 自动化评分卡建模，一键生成模型
+# Automatical modeling
 
 
 ```python
-# auto_model主要参数详解  除df,target,to_drop必填之外，其余皆有默认值
-# bins_show=False 是否显示分箱详情
-# iv_rank=False 分箱详情展示是否按照IV值排序
-# perform_show=False 是否显示模型效果(训练集)
-# coef_negative=True 是否允许回归参数存在负值
-# 返回 ScoreCard类实例
+# auto_model parameters  df,target,to_drop are necessary, others are optional
+# bins_show=False showing the binning graphs when set to true
+# iv_rank=False feature IV values will be ranked when set to true
+# perform_show=False showing performance(training set)
+# coef_negative=True coefficient can be negative if set to true
+# return: ScoreCard object
 auto_card = lapras.auto_model(df=train_df,target=target,to_drop=to_drop,bins_show=False,iv_rank=False,perform_show=False,
                               coef_negative = False, empty = 0.95, iv = 0.02, corr = 0.9, vif = False, method = 'mono',
                               n_bins=8, min_samples=0.05, pdo=40, rate=2, base_odds=1 / 60, base_score=600)
