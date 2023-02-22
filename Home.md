@@ -339,14 +339,14 @@ lapras.IV(train_df['age'],train_df[target])
 ```python
 # Features filtering
 # Parameter details：
-# frame=None Original data
+# frame=None original data
 # target=None Y label name
-# empty=0.9 缺失值筛选，大于该阈值被剔除
-# iv=0.02 IV值筛选，小于该阈值被剔除
-# corr=0.7 相关性筛选，大于该阈值被剔除
-# vif=False 共线性筛选，大于该阈值(例如10)被剔除；默认值False，不开启该选项
-# return_drop=False 是否返回被剔除的列
-# exclude=None 不参与筛选的特征，一定会被保留
+# empty=0.9 empty feature filtering， feature will be removed if data missing ratio greater than the threshold
+# iv=0.02 IV value filtering， feature will be removed if IV value lesser than the threshold
+# corr=0.7 correlation filtering， feature will be removed if correlation value greater than the threshold
+# vif=False multicollinearity filtering， feature will be removed if multicollinearity value greater than the threshold, default False due to a large number of calculations 
+# return_drop=False reture the removed features if set to true
+# exclude=None features will be remained if set into this parameter
 train_selected, dropped = lapras.select(train_df.drop(to_drop,axis=1),target = target, empty = 0.95, \
                                                 iv = 0.05, corr = 0.9, vif = False, return_drop=True, exclude=[])
 print(dropped)
@@ -496,15 +496,15 @@ train_selected
 
 
 ```python
-# 变量分箱，支持单调分箱，决策树分箱，Kmeans分箱，等频分箱，等步长分箱
-# 参数详解：
-# X=None 原始数据
-# y=None Y标签变量名称
-# method='dt' 分箱方法：'dt':决策树分箱(默认方法),'mono':单调分箱,'kmeans':kmeans分箱,'quantile':等频分箱,'step':等步长分箱
-# min_samples=1 每箱最少样本数，大于等于1时代表样本个数，0-1之间时代表样本比例
-# n_bins=10 最多分几箱
-# c.load(dict) 通过载入dict字符串，手工调整分箱
-# c.export() 输出当前的分箱信息，dict格式
+# Feature Binning， following methods are supported: monotonous binning， decision tree binning， Kmeans binning， equal frequency binning， equal step size binning
+# Parameter details：
+# X=None original data
+# y=None Y label name
+# method='dt' Binning method：'dt':decision tree binning(default),'mono':monotonous binning,'kmeans':Kmeans binning,'quantile':equal frequency binning,'step':equal step size binning
+# min_samples=1 the least sample numbers in each binning， represent the count of numbers when it greater than 1， represent the ratio of total count when it between 0 and 1
+# n_bins=10 maximun binning count
+# c.load(dict) adjust the binning by loading a customized dict
+# c.export() export current binning information by dict formate
 c = lapras.Combiner()
 c.fit(train_selected, y = target,method = 'mono', min_samples = 0.05,n_bins=8) #empty_separate = False
 # # c.load({'age': [22.5, 23.5, 24.5, 25.5, 28.5,36.5],
