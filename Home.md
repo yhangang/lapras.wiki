@@ -7,8 +7,8 @@ import lapras
 import pandas as pd
 import numpy as np
 from sklearn.model_selection import train_test_split
-import seaborn as sns
 import matplotlib as mpl
+import matplotlib.pyplot as plt
 
 pd.options.display.max_colwidth = 100
 import math
@@ -23,28 +23,28 @@ lapras.__version__
 
 
 
-    '0.0.18'
+    '0.0.20'
 
 
 
 
 ```python
-# 读取数据文件
+# Read in data file
 df = pd.read_csv('data/demo.csv',encoding="utf-8")
 ```
 
 
 ```python
-to_drop = ['id'] # 去掉不参加建模的特征，如id
-target = 'bad' # Y标签变量名
-train_df, test_df, _, _ = train_test_split(df, df[[target]], test_size=0.3, random_state=42) # 划分训练集、测试集，非必须
+to_drop = ['id'] # exclude the features which not being used， eg:id
+target = 'bad' # Y label name
+train_df, test_df, _, _ = train_test_split(df, df[[target]], test_size=0.3, random_state=42) # to divide the training set and testing set, strongly recommended
 ```
 
 
 ```python
-# 探索性数据分析
-# 参数详解：
-# dataframe=None 数据表
+# EDA(Exploratory Data Analysis)
+# Parameter details：
+# dataframe=None 
 lapras.detect(train_df).sort_values("missing")
 ```
 
@@ -218,10 +218,10 @@ lapras.detect(train_df).sort_values("missing")
 
 
 ```python
-# 计算特征IV值（此处按决策树默认分箱计算）
-# 参数详解：
-# dataframe=None 原始数据
-# target = 'target' Y标签变量名
+# Calculate IV value of features（Calculate by default decision tree binning）
+# Parameter details：
+# dataframe=None original data
+# target = 'target' Y label name
 lapras.quality(train_df.drop(to_drop,axis=1),target = target)
 ```
 
@@ -277,12 +277,12 @@ lapras.quality(train_df.drop(to_drop,axis=1),target = target)
 
 
 ```python
-# 计算特征间PSI
-# 参数详解：
-# actual=None 基础特征
-# predict=None 预测特征
-# bins=10 分箱数量
-# return_frame=False 是否返回PSI分箱详情
+# Calculate PSI betweet features
+# Parameter details：
+# actual=None actual feature
+# predict=None prediction feature
+# bins=10 count of binning
+# return_frame=False return the dataframe of binning if set to true
 cols = list(lapras.quality(train_df,target = target).reset_index()['index'])
 for col in cols:
     if col not in [target]:
@@ -300,9 +300,9 @@ for col in cols:
 
 
 ```python
-# 计算VIF
-# 参数详解：
-# dataframe=None 数据表
+# Calculate VIF
+# Parameter details：
+# dataframe=None 
 lapras.VIF(train_df.drop(['id','bad'],axis=1))
 ```
 
@@ -321,10 +321,10 @@ lapras.VIF(train_df.drop(['id','bad'],axis=1))
 
 
 ```python
-# 计算IV
-# 参数详解：
-# feature=None 特征数据
-# target=None Y标签数据
+# Calculate IV value
+# Parameter details：
+# feature=None feature data
+# target=None Y label data
 lapras.IV(train_df['age'],train_df[target])
 ```
 
@@ -337,10 +337,10 @@ lapras.IV(train_df['age'],train_df[target])
 
 
 ```python
-# 特征筛选
-# 参数详解：
-# frame=None 原始数据
-# target=None Y标签变量名称
+# Features filtering
+# Parameter details：
+# frame=None Original data
+# target=None Y label name
 # empty=0.9 缺失值筛选，大于该阈值被剔除
 # iv=0.02 IV值筛选，小于该阈值被剔除
 # corr=0.7 相关性筛选，大于该阈值被剔除
