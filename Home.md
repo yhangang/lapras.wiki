@@ -1207,10 +1207,10 @@ card.export()
 
 
 ```python
-# 模型效果展示，包括KS,AUC,ROC曲线,KS曲线,PR曲线
-# 参数详解
-# feature=None 预测的概率值
-# target=None 实际标签
+# model performance metrics, including KS, AUC, ROC curve, KS curve, PR curve
+# Parameter details
+# feature=None predicted value
+# target=None actual label
 lapras.perform(prob,final_result[target])
 ```
 
