@@ -504,7 +504,7 @@ train_selected
 # min_samples=1 the least sample numbers in each binning， represent the count of numbers when it greater than 1， represent the ratio of total count when it between 0 and 1
 # n_bins=10 maximun binning count
 # c.load(dict) adjust the binning by loading a customized dict
-# c.export() export current binning information by dict formate
+# c.export() export current binning information by dict format
 c = lapras.Combiner()
 c.fit(train_selected, y = target,method = 'mono', min_samples = 0.05,n_bins=8) #empty_separate = False
 # # c.load({'age': [22.5, 23.5, 24.5, 25.5, 28.5,36.5],
